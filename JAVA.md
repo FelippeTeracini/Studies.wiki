@@ -1,5 +1,5 @@
 # Important changes
-## JAVA 8
+## JAVA 8 -> 11
 ###  Lambda Expressions
 A lambda is an anonymous function. It does not have a name, return type and access modifiers.
 
@@ -47,7 +47,16 @@ public static void main(String[] args) {
 
 ```
 
-### Stream API
-### Date and Time API
+### STREAM API
+Java 8 added functional-style operations for collections. Example:
+```
+List<String> list = Arrays.asList("franz", "ferdinand", "fiel", "vom", "pferd");
+
+list.stream()
+    .filter(name -> name.startsWith("f"))
+    .map(String::toUpperCase)
+    .sorted()
+    .forEach(System.out::println);
+```
 ### Optional class
-### Parallel array Sorting
+An optional class is a container object which may or may not contain a non-null value. If a value is present, isPresent() will return true and get() will return the value. The isEmpty() method will return true in case the value is not present and get() will return null.
