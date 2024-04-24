@@ -1,4 +1,4 @@
-# Polymorphism
+# Polymorphysm
 Polymorphism occurs when we have many classes that are related to each other by inheritance. Inheritance lets classes inherit attributes and methods from another class. Polymorphism uses those methods to perform different tasks. This allows classes to perform a single action in multiple ways.
 
 ```
