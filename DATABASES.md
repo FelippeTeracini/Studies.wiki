@@ -5,62 +5,64 @@ MongoDB is a popular NoSQL document-oriented database that provides scalability,
 
 ### Interview Questions
 
-#### What is MongoDB?
+* What is MongoDB?
+
 MongoDB is a NoSQL document-oriented database that stores data in JSON-like documents with dynamic schemas. It is designed to handle large volumes of unstructured data.
 
-#### What is a document in MongoDB?
+* What is a document in MongoDB?
+
 A document in MongoDB is a set of key-value pairs stored in a BSON format in MongoDB. BSON is a binary representation of JSON.
 
-#### What is a collection in MongoDB?
+* What is a collection in MongoDB?
 A collection in MongoDB is a group of documents that share a similar structure. It is equivalent to a table in a relational database.
 
-#### What is a replica set in MongoDB?
+* What is a replica set in MongoDB?
 A replica set in MongoDB is a group of MongoDB servers that store the same data to provide redundancy and high availability.
 
-#### What is sharding in MongoDB?
+* What is sharding in MongoDB?
 Sharding in MongoDB is a method of partitioning data across multiple servers to improve performance and scalability.
 
-#### What is indexing in MongoDB?
+* What is indexing in MongoDB?
 Indexing in MongoDB is the process of creating an index on a field in a collection to improve query performance.
 
-#### What are the different types of indexing in MongoDB?
+* What are the different types of indexing in MongoDB?
 MongoDB supports several types of indexing, including single field, compound, multi-key, text, and geospatial indexing.
 
-#### What is MapReduce in MongoDB?
+* What is MapReduce in MongoDB?
 MapReduce is a data processing technique in MongoDB that involves mapping data to a set of key-value pairs, reducing the values based on the keys, and aggregating the results.
 
-#### What is the aggregation pipeline in MongoDB?
+* What is the aggregation pipeline in MongoDB?
 The aggregation pipelin is a framework in MongoDB that allows for the processing of the data through various stages, including filtering, sorting, grouping, and transforming data.
 
-#### What is the difference between update and save in MongoDB?
+* What is the difference between update and save in MongoDB?
 The update method in MongoDB modifies existing documents, while the save method either updates an existing document or inserts a new document if one does not already exist.
 
-#### What is GridFS in MongoDB?
+* What is GridFS in MongoDB?
 GridFS is a specification for storing and retrieving large files, such as images and videos, in MongoDB.
 
-#### What is the difference between a primary key and a secondary key in MongoDB?
+* What is the difference between a primary key and a secondary key in MongoDB?
 A primary key in MongoDB is a unique identifier for a document, while a secondary key is used for indexing and querying data.
 
-#### How does MongoDB ensure data consistency?
+* How does MongoDB ensure data consistency?
 MongoDB uses a two-phase commit protocol to ensure data consistency in distributed environments.
 
-#### How does MongoDB handle schema changes?
+* How does MongoDB handle schema changes?
 MongoDB allows for flexible schemas, and schema changes can be made without affecting existing data.
 
-#### How does MongoDB handle transactions?
+* How does MongoDB handle transactions?
 MongoDB supports multi-document transactions that allow for atomicity, consistency, isolation, and durability (ACID) properties.
 
-#### What is the role of the mongod process in MongoDB?
+* What is the role of the mongod process in MongoDB?
 The mongod process is the primary daemon process in MongoDB that manages data storage, indexing and access.
 
-#### What is the role of the mongo shell in MongoDB?
+* What is the role of the mongo shell in MongoDB?
 The mongo shell is a command-line interface that allows users to interact with MongoDB and perform administrative tasks.
 
-#### How does MongoDB handle security?
+* How does MongoDB handle security?
 MongoDB provides several security features, including authentication, authorization, encryption, and auditing.
 
-#### What is the difference between a join and a lookup in MongoDB?
+* What is the difference between a join and a lookup in MongoDB?
 A join in MongoDB involves combining data from multiple collections, while a lookup involves retrieving related data from another collection.
 
-#### How does MongoDB handle data backup and recovery?
+* How does MongoDB handle data backup and recovery?
 MongoDB provides several backup and recovery options, including hot backups, point-in-time recovery, and incremental backups.
