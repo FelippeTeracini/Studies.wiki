@@ -33,6 +33,111 @@ class Main {
 }
 ```
 
+# S.O.L.I.D
+SOLID are 5 principles of object oriented programin that makes software development easier by making them maintainable and extendable.
+
+### Single Responsibility Principle
+A class must have one and only one reason to change. That means that classes must be specialized in a single subject and have only one responsability inside the software. We should stray away from GOD classes (classes that have a lot of responsabilities). The SRP does not only apply to classes, but also to methods and functions.
+
+Problems caused by Single Responsibility Principle violation:
+* Lack of cohesion: A class should not have responsabilities that are not theirs.
+* High coupling: More responsibilities creates more dependencies making the system hard to modify.
+* Difficult for automated testing: Hard to mock.
+* Difficult to reuse code.
+
+GOD Class ❌
+```
+class Order {
+    public function calculateTotalSum(){/*...*/};
+    public function getItems(){/*...*/};
+    public function getItemCount(){/*...*/};
+    public function addItem(){/*...*/};
+    public function deleteItem(){/*...*/};
+
+    public function printOrder(){/*...*/};
+    public function showOrder(){/*...*/};
+
+    public function load(){/*...*/};
+    public function save(){/*...*/};
+    public function update(){/*...*/};
+    public function delete(){/*...*/};
+}
+```
+
+SRP ✅
+```
+class Order {
+    public function calculateTotalSum(){/*...*/};
+    public function getItems(){/*...*/};
+    public function getItemCount(){/*...*/};
+    public function addItem(){/*...*/};
+    public function deleteItem(){/*...*/};
+}
+
+class OrderRepository {
+    public function load(){/*...*/};
+    public function save(){/*...*/};
+    public function update(){/*...*/};
+    public function delete(){/*...*/};
+}
+
+class OrderViewer {
+    public function printOrder(){/*...*/};
+    public function showOrder(){/*...*/};
+}
+```
+
+### Open-Closed Principle
+Classes or entities should be open for extension but closed for modification. That means that when new behaviour is added to code, we should extend and not alter the original code.
+
+To add new behaviour without changing the original code we should separate extensible behaviour behind an interface, and flip the dependencies.
+
+Wrong implementation ❌
+```
+class CLT {
+    public function salary(){/*...*/};
+}
+
+class Intern {
+    public function scholarship(){/*...*/};
+}
+
+class Payment {
+    private total;
+
+    public function calculate(Object employee){
+        if(employee.instanceOf(CLT)){
+            total = employee.salary();
+        } else if (employee.instanceOf(Intern) {
+            total = employee.scholarship();
+        }
+    }
+}
+```
+
+OCP ✅
+```
+interface Payable{
+    public function payment();
+}
+
+class CLT implements Payable {
+    public function payment(){/*...*/};
+}
+
+class Intern implements Payable {
+    public function payment(){/*...*/};
+}
+
+class Payment{
+    private total;
+
+    public function calculate(Payable employee){
+        total = employee.payment();
+    }
+}
+```
+
 # Abstract Class vs Interface
 ### Abstract Class
 * Abstract classes are used as a base class to be inherited by concrete subclasses.
