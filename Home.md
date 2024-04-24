@@ -1,3 +1,4 @@
 Welcome to the Studies wiki!
 
+[[JAVA]]
 [[OOP]]
