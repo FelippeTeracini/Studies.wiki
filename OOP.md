@@ -92,7 +92,7 @@ Classes or entities should be open for extension but closed for modification. Th
 
 To add new behaviour without changing the original code we should separate extensible behaviour behind an interface, and flip the dependencies.
 
-Wrong implementation ❌
+Wrong Implementation ❌
 ```
 class CLT {
     public function salary(){/*...*/};
@@ -134,6 +134,129 @@ class Payment{
 
     public function calculate(Payable employee){
         total = employee.payment();
+    }
+}
+```
+
+### Liskov Substitution Principle
+A subclass must be exchangable by its parent class.
+
+```
+class A{
+    public function getName(){System.out.println("I'm A")};
+}
+
+class B extends A{
+    public function getName(){System.out.println("I'm B")};
+}
+
+A a = new A();
+A b = new B();
+
+function printName(A obj){
+    return obj.getName();
+}
+
+printName(a); // Prints "I'm A"
+printName(b); // Prints "I'm B"
+```
+
+Examples of LSP violation:
+* Overwrite or implement a method that does nothing.
+* Throw an unexpected exception.
+* Return values different from the parent class.
+
+### Interface Segregation Principle
+A class must not be forced to implement interfaces and methods that it is not going to use. It is better to have more specific interfaces rather than a single generic one.
+
+Wrong Implementation ❌
+```
+interface Birds {
+    public function eat();
+    public function fly();
+}
+
+class Pigeon implements Birds {
+    public function eat(){/* does something */};
+    public function fly(){/* does something */};
+}
+
+class Penguin implements Birds {
+    public function eat(){/* does something */};
+    public function fly(){/**/};
+}
+```
+
+ISP ✅
+
+```
+interface Birds {
+    public function eat();
+}
+
+Interface BirdsThatFly extends Birds {
+    public function fly();
+}
+
+class Pigeon implements BirdsThatFly {
+    public function eat(){/* does something */};
+    public function fly(){/* does something */};
+}
+
+class Penguin implements Birds {
+    public function eat(){/* does something */};
+}
+```
+
+### Dependency Inversion Principle
+The code should depend on abstractions and not implementations.
+
+1. High level modules should not depend on Low level modules. Instead, both should depend on the abstraction.
+2. Abstractions must not be dependent on details. Details should depend on abstractions.
+
+Wrong Implementation ❌
+```
+import MySQLConnection;
+
+class PasswordReminder{
+    private MySQLConnection dbConnection;
+    public function __construct(){
+        dbConnection = new MySQLConnection();
+    }
+}
+```
+
+We can make this code better by using dependecy injection. But it still violates the DIP.
+Better Implementation 🟡
+```
+import MySQLConnection;
+
+class PasswordReminder{
+    private MySQLConnection dbConnection;
+    public function __construct(MySQLConnection mySQLConnection){
+        dbConnection = mySQLConnection;
+    }
+}
+```
+
+DIP ✅
+```
+interface DBConnectionInterface{
+    public function connect();
+}
+
+class MySQLConnection implements DBConnectionInterface{
+    public function connect(){/*...*/};
+}
+
+class OracleConnection implements DBConnectionInterface{
+    public function connect(){/*...*/};
+}
+
+class PasswordReminder{
+    private DBConnection myDbConnection;
+    public function __construct(DBConnectionInterface dbConnection){
+        myDbConnection = dbConnection;
     }
 }
 ```
