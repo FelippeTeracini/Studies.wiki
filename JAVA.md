@@ -1,6 +1,6 @@
 # JAVA 8
 ### Lambda Expressions
-* Anonymous function that does not have a name, a return type and access modifiers.
+* Anonymous function that does not have a name, return type and access modifiers.
 
 Without Lambda:
 
