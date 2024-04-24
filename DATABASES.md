@@ -1,3 +1,2 @@
-# Databases
 # NoSQL
 ## MongoDB
