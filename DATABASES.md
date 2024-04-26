@@ -18,20 +18,21 @@ Durability means that data is saved once a transaction is completed, even if a p
 
 CAP stands for Consistency, Availability and Partition Tolerance. The concept suggests that a distributed system can only ensure two out of these three gurantees simultaneously - either Partition Tolerance and Availability, or Partition Tolerance and Consistency.
 
-## MongoDB
-MongoDB is a popular NoSQL document-oriented database that provides scalability, flexibility, and high performance for handling large volumes of unstructured data.
-
 ### Partition Tolerance
-A partition in a distributed system arises when a communication breakdown between the leader and follower nodes prevents the leader from updating the follower. Various factors can trigger this, such as network failures, hardware issues, or any other incidents that inhibit some nodes from interacting with others.
-
-If a system demonstrates partition tolerance, it implies that it can persist in functioning despite network dailures, thereby avoiding a total system collapse.
+A partition in a distributed system arises when a communication breakdown between the leader and follower nodes prevents the leader from updating the follower. If a system demonstrates partition tolerance, it implies that it can persist in functioning despite network failures, thereby avoiding a total system collapse.
 
 In the CAP theorem, partition tolerance is assumed as given.
 
 ### Consistency
 
+Consistency refers to the uniformity of data between the leader and follower nodes.
 
+### Availability
 
+Availability signifies that every system request receives a response, regardless of system faults.
+
+## MongoDB
+MongoDB is a popular NoSQL document-oriented database that provides scalability, flexibility, and high performance for handling large volumes of unstructured data.
 
 ### Interview Questions
 
