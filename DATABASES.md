@@ -1,7 +1,37 @@
 # NoSQL
 
+## ACID
+
+### Atomicity
+Atomicity refers to the integrity of a database transaction, not just a component of it. If one part of a transaction does not work as intended, the other will fail aswell.
+
+### Consistency
+Consistency means that the database only has data which follow certain rules.
+
+### Isolation
+Isolation refers to the ability to concurrently process multiple transactions in a way that one does not affect the other. One transaction always happens first.
+
+### Durability
+Durability means that data is saved once a transaction is completed, even if a power outage or system failure occures.
+
+## CAP Theorem
+
+CAP stands for Consistency, Availability and Partition Tolerance. The concept suggests that a distributed system can only ensure two out of these three gurantees simultaneously - either Partition Tolerance and Availability, or Partition Tolerance and Consistency.
+
 ## MongoDB
 MongoDB is a popular NoSQL document-oriented database that provides scalability, flexibility, and high performance for handling large volumes of unstructured data.
+
+### Partition Tolerance
+A partition in a distributed system arises when a communication breakdown between the leader and follower nodes prevents the leader from updating the follower. Various factors can trigger this, such as network failures, hardware issues, or any other incidents that inhibit some nodes from interacting with others.
+
+If a system demonstrates partition tolerance, it implies that it can persist in functioning despite network dailures, thereby avoiding a total system collapse.
+
+In the CAP theorem, partition tolerance is assumed as given.
+
+### Consistency
+
+
+
 
 ### Interview Questions
 
